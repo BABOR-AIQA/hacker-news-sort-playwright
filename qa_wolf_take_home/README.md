@@ -1,59 +1,47 @@
-# 🐺 QA Wolf Take Home Assignment
+# Hacker News Sort Check
 
-Welcome to the QA Wolf take home assignment for our [QA Engineer](https://www.task-wolf.com/apply-qae) role! We appreciate your interest and look forward to seeing what you come up with.
+A JavaScript and Playwright script that checks whether the first 100 articles on [Hacker News/newest](https://news.ycombinator.com/newest) are sorted from newest to oldest.
 
-## Instructions
+## How it works
 
-This assignment has two questions as outlined below. When you are done, upload your assignment to our [application page](https://www.task-wolf.com/apply-qae):
+1. Opens the page in Chromium and reads the exact timestamp of each article.
+2. Follows the "More" link until it has 100 timestamps, with a delay and retries in case Hacker News limits the request rate.
+3. Checks that no article is newer than the one before it.
+4. Prints the result, writes an HTML report to `reports/`, and exits with code 0 on a pass or 1 on a failure.
 
+## Setup
 
-### Question 1
+Requires Node.js 20 or newer.
 
-In this assignment, you will create a script on [Hacker News](https://news.ycombinator.com/) using JavaScript and Microsoft's [Playwright](https://playwright.dev/) framework. 
+```bash
+npm install
+npx playwright install chromium
+```
 
-1. Install node modules by running `npm i`.
+## Run
 
-2. Edit the `index.js` file in this project to go to [Hacker News/newest](https://news.ycombinator.com/newest) and validate that EXACTLY the first 100 articles are sorted from newest to oldest. You can run your script with the `node index.js` command.
+```bash
+npm start            # run the check in a visible browser
+npm run test:unit    # test the sorting logic, no browser needed
+```
 
-Note that you are welcome to update Playwright or install other packages as you see fit, however you must utilize Playwright in this assignment.
+Set the environment variable `HEADLESS=true` to run without a visible browser.
 
-### Question 2
+## Project structure
 
-Why do you want to work at QA Wolf? Please record a short, ~2 min video using [Loom](https://www.loom.com/) that includes:
+| Path | Purpose |
+|---|---|
+| `index.js` | Runs the check |
+| `src/config.js` | Article count, timeouts, retries and output paths |
+| `src/pages/HackerNewsNewestPage.js` | Page object for the Hacker News page |
+| `src/utils/validateSortOrder.js` | Timestamp parsing and order validation |
+| `src/utils/validateSortOrder.test.js` | Unit tests for the validation logic |
+| `src/reportGenerator.js` | HTML report |
 
-1. Your answer 
+## Background
 
-2. A walk-through demonstration of your code, showing a successful execution
+Built from the QA Wolf take-home assignment. The task description and starter project are by QA Wolf.
 
-The answer and walkthrough should be combined into *one* video, and must be recorded using Loom as the submission page only accepts Loom links.
+## Author
 
-## Frequently Asked Questions
-
-### What is your hiring process? When will I hear about next steps?
-
-This take home assignment is the first step in our hiring process, followed by a final round interview if it goes well. **We review every take home assignment submission and promise to get back to you either way within two weeks (usually sooner).** The only caveat is if we are out of the office, in which case we will get back to you when we return. If it has been more than two weeks and you have not heard from us, please do follow up.
-
-The final round interview is a 2-hour technical work session that reflects what it is like to work here. We provide a $150 stipend for your time for the final round interview regardless of how it goes. After that, there may be a short chat with our director about your experience and the role.
-
-Our hiring process is rolling where we review candidates until we have filled our openings. If there are no openings left, we will keep your contact information on file and reach out when we are hiring again.
-
-### Having trouble uploading your assignment?
-Be sure to delete your `node_modules` file, then zip your assignment folder prior to upload. 
-
-### How do you decide who to hire?
-
-We evaluate candidates based on three criteria:
-
-- Technical ability (as demonstrated in the take home and final round)
-- Customer service orientation (as this role is customer facing)
-- Alignment with our mission and values (captured [here](https://qawolf.notion.site/Mission-and-Values-859c7d0411ba41349e1b318f4e7abc8f))
-
-This means whether we hire you is based on how you do during our interview process, not on your previous experience (or lack thereof). Note that you will also need to pass a background check to work here as our customers require this.
-
-### How can I help my application stand out?
-
-While the assignment has clear requirements, we encourage applicants to treat it as more than a checklist. If you're genuinely excited about QA Wolf, consider going a step further—whether that means building a simple user interface, adding detailed error handling or reporting, improving the structure of the script, or anything else that showcases your unique perspective.
-
-There's no "right" answer—we're curious to see what you choose to do when given freedom and ambiguity. In a world where tools can help generate working code quickly and make it easier than ever to complete technical take-homes, we value originality and intentionality. If that resonates with you, use this assignment as a chance to show us how you think.
-
-Applicants who approach the assignment as a creative challenge, not just a checklist, tend to perform best in our process.
+[BABOR-AIQA](https://github.com/BABOR-AIQA)
